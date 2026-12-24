@@ -310,7 +310,7 @@ export function mount(signal: AbortSignal) {
     paint()
     toast('内容较多，已保留原排版，请精简后重试')
   }
-  const { snapshot, historyDialog, openVersion, deleteVersion } = bindHistory({
+  const { snapshot, historyDialog, previewVersion, openVersion, deleteVersion } = bindHistory({
     current: () => current,
     latest: () => last,
     toast,
@@ -454,12 +454,15 @@ export function mount(signal: AbortSignal) {
       case 'redo':
         return historyStep(redo, undo)
       case 'history':
+        if (modal.open) modal.close()
         return historyDialog()
       case 'snapshot':
         modal.close()
         return promptText('版本名称', cv.info.job || cv.title, async (name) => {
           if (await snapshot(name, last)) historyDialog()
         })
+      case 'previewVersion':
+        return previewVersion(v)
       case 'restoreVersion':
         modal.close()
         return openVersion(v)

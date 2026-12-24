@@ -12,11 +12,13 @@ try {
   const clipped = []
   for (const card of await cards.all()) {
     await card.scrollIntoViewIfNeeded()
+    const id = await card.getAttribute('data-ref')
     const paper = card.locator('.paper')
     await paper.waitFor()
     const size = await paper.evaluate(el => [el.offsetWidth, el.offsetHeight])
-    if (size[0] !== 793 || size[1] !== 1123)
-      clipped.push([await card.getAttribute('data-ref'), size])
+    // The wave sheet uses metric A4. Other designs use rounded PDF points.
+    const expected = id === 'wave' ? [210 * 96 / 25.4, 297 * 96 / 25.4] : [595 * 96 / 72, 842 * 96 / 72]
+    if (size.some((px, i) => px !== Math.round(expected[i]))) clipped.push([id, size])
   }
   assert.deepEqual(clipped, [])
   console.log(count, 'mobile gallery thumbnails passed')

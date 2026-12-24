@@ -1,4 +1,5 @@
-import { newId } from "@/services/localId"
+import { layoutDocument } from '@/core/layout'
+import { newId } from '@/services/localId'
 import type { Version, Resume } from '@/core/model'
 import { versions } from '@/services/history'
 import { validate, clockText } from '@/services/storage'
@@ -47,7 +48,7 @@ export function bindHistory({ current, latest, toast, restore }: HistoryOptions)
           ' · ' +
           esc(data.info.job || data.title) +
           '</small></div>' +
-          btn('restoreVersion', '恢复', '', 'soft', '', attr) +
+          btn('previewVersion', '预览', 'eye', 'soft', '', attr) +
           btn('removeVersion', '', 'trash', 'small', '删除版本', attr) +
           '</div>'
         )
@@ -59,6 +60,55 @@ export function bindHistory({ current, latest, toast, restore }: HistoryOptions)
         btn('snapshot', '保存当前版本', 'plus', 'outline') +
         rows,
     )
+  }
+  function previewVersion(v: string) {
+    const it = versionList[Number(v)]
+    const resume = validate(JSON.parse(it.data))
+    const modal = document.querySelector<HTMLDialogElement>('#modal')!
+    modal.innerHTML =
+      '<div class="versionView"><div class="versionHead">' +
+      btn('history', '返回列表', 'back') +
+      '<strong>' +
+      esc(it.name) +
+      '</strong>' +
+      btn('cancel', '关闭') +
+      '</div>' +
+      '<div class="versionScroll" tabindex="0" aria-label="历史简历只读预览"><div class="versionPages"></div></div>' +
+      '<div class="versionFoot"><span></span>' +
+      btn('restoreVersion', '恢复此版本', '', 'outline', '', 'data-v="' + v + '"') +
+      '</div></div>'
+    const sheets = modal.querySelector<HTMLElement>('.versionPages')!
+    const meta = modal.querySelector<HTMLElement>('.versionFoot span')!
+    const resize = () => {
+      const w = Math.min(sheets.clientWidth, (595 * 4) / 3)
+      for (const frame of sheets.querySelectorAll<HTMLElement>('.frame')) {
+        frame.style.width = w + 'px'
+        const paper = frame.querySelector<HTMLElement>('.paper')!
+        const ratio = w / paper.offsetWidth
+        frame.style.height = ratio * paper.offsetHeight + 'px'
+        paper.style.transform = 'scale(' + ratio + ')'
+      }
+    }
+    const draw = () => {
+      if (!sheets.isConnected || !modal.open) return
+      layoutDocument(resume, sheets)
+      sheets.inert = true
+      meta.textContent = '只读 · ' + clockText(it.time) + ' · 共 ' + sheets.childElementCount + ' 页'
+      resize()
+    }
+    draw()
+    if (document.fonts.status === 'loading') document.fonts.ready.then(draw)
+    const observer = new ResizeObserver(resize)
+    observer.observe(sheets)
+    modal.addEventListener(
+      'close',
+      () => {
+        observer.disconnect()
+        sheets.replaceChildren()
+      },
+      { once: true },
+    )
+    modal.querySelector('button')!.focus()
   }
   function openVersion(v: string) {
     const it = versionList[Number(v)]
@@ -89,5 +139,5 @@ export function bindHistory({ current, latest, toast, restore }: HistoryOptions)
       '删除',
     )
   }
-  return { snapshot, historyDialog, openVersion, deleteVersion }
+  return { snapshot, historyDialog, previewVersion, openVersion, deleteVersion }
 }

@@ -651,3 +651,18 @@ button.checkNow{color:#ff846b;background:#ff664418;font-size:13px;height:30px}
 @media(max-width:850px){body:not(.desk) .lanState{bottom:calc(78px + env(safe-area-inset-bottom,0px));opacity:.88}}
 @media print{.lanState,.lanLogin{display:none!important}}
 .owner-sync{position:fixed;bottom:8px;right:14px;z-index:999;pointer-events:none;background:#eff6ff;color:#164e63;padding:5px 10px;border-radius:8px;font-size:12px}@media print{.owner-sync{display:none!important}}
+
+#modal:has(.versionView){width:min(850px,98vw);height:94dvh;max-height:98dvh;max-width:100vw;padding:0;overflow:hidden}
+.versionView{height:100%;display:flex;flex-direction:column}
+.versionHead,.versionFoot{display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px}
+.versionHead strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.versionFoot span{font-size:13px;color:#d3d8e3}
+.versionScroll{flex:1;overflow:auto;overscroll-behavior:contain;background:#15171b;padding:12px;outline-offset:-2px}
+.versionPages .frame{margin:0 auto 14px;overflow:hidden;pointer-events:none}
+.versionPages .frame:last-child{margin-bottom:0}
+.versionPages .paper{overflow-wrap:normal}
+@media screen and (max-width:600px){
+ #modal:has(.versionView){width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .versionFoot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .versionScroll{padding:8px}
+}
