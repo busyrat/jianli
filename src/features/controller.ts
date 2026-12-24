@@ -42,7 +42,6 @@ export function mount(signal: AbortSignal) {
     active = '',
     preview = false,
     pdfLayout = false,
-    printing = false,
     zoom = 720,
     menu = '',
     timer = 0,
@@ -107,7 +106,7 @@ export function mount(signal: AbortSignal) {
     )
   }
   function paint() {
-    layoutDocument(cv, pages, preview || printing || pdfLayout ? 'print' : 'editor')
+    layoutDocument(cv, pages, pdfLayout ? 'legacy' : 'standard')
     scale()
     updateTip()
   }
@@ -283,7 +282,6 @@ export function mount(signal: AbortSignal) {
   async function printResume() {
     const id = current
     await document.fonts.ready
-    paint()
     await Promise.all(all<HTMLImageElement>('#pages img').map((im) => im.decode().catch(() => {})))
     if (id !== current) return
     recordPrint()
@@ -328,7 +326,7 @@ export function mount(signal: AbortSignal) {
     document.body.classList.toggle('preview', preview)
     if (preview) pages.scrollLeft = viewer.scrollTop = 0
     bar()
-    paint()
+    scale()
   }
   function setPdfLayout(enabled: boolean) {
     if (preview || cv.style.template !== 'wave' || pdfLayout === enabled) return
@@ -448,10 +446,8 @@ export function mount(signal: AbortSignal) {
       case 'pdfLayout':
         return setPdfLayout(a === 'pdfLayout')
       case 'fit':
-        setPdfLayout(true)
         return fit()
       case 'check':
-        setPdfLayout(true)
         return check()
       case 'undo':
         return historyStep(undo, redo)
@@ -560,7 +556,6 @@ export function mount(signal: AbortSignal) {
         return
       }
       case 'print':
-        setPdfLayout(true)
         await document.fonts.ready
         paint()
         return check(true)
@@ -748,25 +743,6 @@ export function mount(signal: AbortSignal) {
     visit,
     signal,
   })
-  // Browser print shortcuts also use the PDF metrics, even from web view.
-  window.addEventListener(
-    'beforeprint',
-    () => {
-      if (!current || !pages.querySelector('.webPaper')) return
-      printing = true
-      paint()
-    },
-    { signal },
-  )
-  window.addEventListener(
-    'afterprint',
-    () => {
-      if (!printing) return
-      printing = false
-      if (current) paint()
-    },
-    { signal },
-  )
   window.addEventListener('resize', scale, { signal })
   window.addEventListener('hashchange', route, { signal })
   window.addEventListener('lan-update', route, { signal })

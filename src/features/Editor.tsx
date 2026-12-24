@@ -352,17 +352,17 @@ export function Sidebar() {
                 type="button"
                 data-act="webLayout"
                 aria-pressed={!pdfLayout}
-                title="按网页排版编辑，导出以 PDF 预览为准"
+                title="沿用原网页排版，预览和导出保持一致"
               >
-                网页
+                标准
               </button>
               <button
                 type="button"
                 data-act="pdfLayout"
                 aria-pressed={pdfLayout}
-                title="按实际导出的换行和分页编辑"
+                title="沿用旧版 PDF 的字距、行距和分页"
               >
-                PDF
+                旧版
               </button>
             </div>
           )}

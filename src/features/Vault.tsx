@@ -18,7 +18,7 @@ export function Vault() {
   const [busy, setBusy] = useState(false),
     [message, msg] = useState(''),
     [rows, list] = useState<Backup[]>([])
-  const cloud = location.protocol === 'https:' && (!publicApp || !!account.id)
+  const cloud = process.env.NEXT_PUBLIC_STATIC_ONLY !== '1' && location.protocol === 'https:' && (!publicApp || !!account.id)
   const password = () => input.current!.value
   const refresh = async () => list(await (await api()).json())
   async function run(fn: () => Promise<unknown>) {
@@ -121,7 +121,7 @@ export function Vault() {
               ))}
             </>
           ) : (
-            <p>当前可下载和导入加密文件。登录后可使用云端备份。</p>
+            <p>当前可下载和导入加密文件。</p>
           )}
         </fieldset>
         <p role="status">{busy ? '处理中…' : message}</p>

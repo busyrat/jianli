@@ -198,7 +198,7 @@ export function Home({ Thumb }: { Thumb: ComponentType<{ data?: Resume }> }) {
           <Icon name="doc" />
           我的简历
         </button>
-        {publicApp ? (
+        {process.env.NEXT_PUBLIC_STATIC_ONLY === "1" ? null : publicApp ? (
           <Account />
         ) : (
           <a className="loginBtn" href={home}>

@@ -160,10 +160,10 @@ try {
   }
   await click('#basic .entry')
   await snap('info', '.form')
-  await click('[data-act=done]')
+  await click('[data-act=done]:visible')
   await click('section[data-section="0"] .entry')
   await snap('rich', '.rich')
-  await click('[data-act=done]')
+  await click('[data-act=done]:visible')
   for (const action of ['line', 'color', 'margin', 'manage', 'history', 'check']) {
     await click('[data-act=' + action + ']')
     await snap(action, ['history', 'check'].includes(action) ? '#modal' : '#popup')

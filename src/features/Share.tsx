@@ -12,7 +12,7 @@ export function Account() {
   const [rows, setRows] = useState<LinkRow[]>([])
   const [message, msg] = useState('')
   useEffect(() => {
-    if (cloud && !publicApp)
+    if (process.env.NEXT_PUBLIC_STATIC_ONLY !== '1' && cloud && !publicApp)
       fetch('/api/session', { redirect: 'error' })
         .then((r) => r.json())
         .then((s) => setEmail(s.email))
@@ -30,6 +30,7 @@ export function Account() {
   }
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
+  if (process.env.NEXT_PUBLIC_STATIC_ONLY === '1') return null
   if (publicApp && !email) return <Login />
   const avatar = (
     <span className="profileAvatar" aria-hidden="true">
@@ -153,6 +154,7 @@ export function Share({ data }: { data: Resume }) {
   const [message, msg] = useState('')
   const [busy, setBusy] = useState(false)
   const ready = useRef<Awaited<ReturnType<typeof seal>> | null>(null)
+  if (process.env.NEXT_PUBLIC_STATIC_ONLY === '1') return null
   async function open() {
     if (publicApp && !account.id) {
       document.querySelector<HTMLButtonElement>('.loginBtn')?.click()

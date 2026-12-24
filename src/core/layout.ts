@@ -47,13 +47,12 @@ function paragraphs(
   }
   visit(t.content)
 }
-// The classic template has separate browser and PDF typography. Keep the
-// stored point-based settings intact when projecting them into the editor.
-export function layoutDocument(cv: Resume, pages: HTMLElement, view: 'editor' | 'print' = 'print') {
+// The layout is chosen by the user, never by the screen or print medium.
+export function layoutDocument(cv: Resume, pages: HTMLElement, view: 'standard' | 'legacy' = 'standard') {
   const s = cv.style,
     b = cv.info,
     r = s.size / 12
-  const web = view === 'editor' && s.template === 'wave'
+  const web = view === 'standard' && s.template === 'wave'
   const mm = 72 / 25.4
   const px = 72 / 96
   const margin = web ? 13 * mm * (s.margin / 35) : s.margin
