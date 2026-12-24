@@ -1,0 +1,33 @@
+{
+  "name": "jianli",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --hostname 127.0.0.1 --port 4181",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build --webpack",
+    "start": "node server.mjs",
+    "start:lan": "node server.mjs --lan",
+    "legacy": "node legacy/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/compare.mjs --baseline && node tests/compare.mjs",
+    "test:original": "node tests/original.mjs",
+    "test:pdf": "python3 tests/pdf.py"
+  },
+  "dependencies": {
+    "jose": "^6.3.1",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.58.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@10.10.0"
+}

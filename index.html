@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>我的简历</title>
+<link rel="stylesheet" href="legacy/style.css">
+<script defer src="legacy/resume.js"></script>
+<script defer src="legacy/editor.js"></script>
+</head>
+<body class="desk">
+<div id="dashboard"></div>
+<input type="file" id="bring" accept=".json,.txt,.md" hidden>
+<header id="bar"></header>
+<main>
+<nav id="rail"></nav>
+<aside id="editor"></aside>
+<div id="viewer"><div id="pages"></div></div>
+</main>
+<div id="popup" hidden></div>
+<dialog id="picker" aria-labelledby="pickTitle"></dialog>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="upload" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="backup" accept=".json" hidden>
+</body></html>

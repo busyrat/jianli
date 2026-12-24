@@ -1,0 +1,40 @@
+{
+  "name": "resume-studio-private",
+  "main": "cloud/worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "admin.jianli.busyrat.cv",
+      "custom_domain": true
+    }
+  ],
+  "preview_urls": false,
+  "triggers": {
+    "crons": [
+      "15 3 * * *"
+    ]
+  },
+  "r2_buckets": [
+    {
+      "binding": "SHARES",
+      "bucket_name": "resume-studio-shares"
+    },
+    {
+      "binding": "VAULT",
+      "bucket_name": "resume-studio-private"
+    }
+  ],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "resume-studio-users",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ]
+}
