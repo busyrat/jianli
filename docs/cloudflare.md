@@ -46,4 +46,8 @@ pnpm dlx wrangler@4.47.0 deploy --config cloud/www.jsonc --keep-vars
 4. 若启用个人云同步，另设 OWNER_IMPORT_KEY，值为随机 32 字节的 Base64 编码。妥善备份密钥。全新存储桶没有原站私有原稿，首次使用可先本地创建简历后刷新。管理统计和权限开关不依赖原稿。
 5. 验证匿名用户不能读取后台，管理员能查看注册人数。用测试账号检查关闭分享权限后无法新建分享。已有链接需单独撤销。
 
-不要上传令牌、运行时密钥、数据库导出或真实简历。公开仓库的 [GitHub Actions](../.github/workflows/cloudflare.yml) 只执行检查和预演，不会自动发布。批量脚本涉及多个 Worker，首次部署建议按上面的单站命令操作。
+## 5. 原仓库自动发布
+
+仅 `busyrat/jianli` 的 main 分支在推送或手动运行后发布。PR 和其他仓库仅执行检查与预演。发布前校验 main 最新提交，避免重新发布旧版本。
+
+在 GitHub Actions 仓库密钥中配置 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。默认从 www Worker 的 DB 绑定读取数据库 ID，也可以设置 `CLOUDFLARE_D1_DATABASE_ID`。占位符仅在 CI 临时工作区替换。发布沿用现有变量，依次更新六个 Worker，不执行数据库迁移。不要提交真实令牌、密钥、数据库导出或个人简历。
